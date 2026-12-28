@@ -1,0 +1,1 @@
+import {DynamoDBClient} from "@aws-sdk/client-dynamodb";import {DynamoDBDocumentClient} from "@aws-sdk/lib-dynamodb";import {S3Client} from "@aws-sdk/client-s3";export const db=DynamoDBDocumentClient.from(new DynamoDBClient({}));export const s3=new S3Client({});export const table=process.env.MOVIES_TABLE;export const mediaBucket=process.env.MEDIA_BUCKET;

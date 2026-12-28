@@ -1,0 +1,26 @@
+[
+  {
+    "movieId": "m001",
+    "title": "The Last Signal",
+    "genre": "Sci-Fi",
+    "description": "A radio operator receives a message from tomorrow.",
+    "posterKey": "posters/last-signal.svg",
+    "videoKey": "videos/last-signal.mp4"
+  },
+  {
+    "movieId": "m002",
+    "title": "Monsoon Diaries",
+    "genre": "Drama",
+    "description": "Two friends reconnect through the Mumbai rains.",
+    "posterKey": "posters/monsoon-diaries.svg",
+    "videoKey": "videos/monsoon-diaries.mp4"
+  },
+  {
+    "movieId": "m003",
+    "title": "Midnight Protocol",
+    "genre": "Thriller",
+    "description": "A cyber analyst finds a suspicious pattern.",
+    "posterKey": "posters/midnight-protocol.svg",
+    "videoKey": "videos/midnight-protocol.mp4"
+  }
+]

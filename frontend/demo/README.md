@@ -1,0 +1,1 @@
+The browser demo expects a file called intro.mp4 here. Use a small video you own. Do not commit copyrighted film clips. The GitHub upload contains code only; the tiny demo MP4 is in the downloadable project ZIP.

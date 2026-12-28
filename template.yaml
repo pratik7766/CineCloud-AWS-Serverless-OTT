@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CineCloud MVP - private media, DynamoDB catalog, public demo API
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 10
+    MemorySize: 256
+    Environment:
+      Variables:
+        MOVIES_TABLE: !Ref MoviesTable
+        MEDIA_BUCKET: !Ref MediaBucket
+Resources:
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+  MoviesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: movieId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: movieId
+          KeyType: HASH
+  CineCloudApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+        AllowHeaders:
+          - content-type
+  ListMovies:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: src/handlers/listMovies.handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref MoviesTable
+      Events:
+        Movies:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CineCloudApi
+            Path: /movies
+            Method: GET
+  PlayMovie:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: src/handlers/playMovie.handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref MoviesTable
+        - S3ReadPolicy:
+            BucketName: !Ref MediaBucket
+      Events:
+        Play:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CineCloudApi
+            Path: /movies/{id}/play
+            Method: GET
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${CineCloudApi}.execute-api.${AWS::Region}.amazonaws.com'
+  MediaBucketName:
+    Value: !Ref MediaBucket
+  MoviesTableName:
+    Value: !Ref MoviesTable

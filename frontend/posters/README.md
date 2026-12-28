@@ -1,0 +1,1 @@
+Upload original posters to the private media S3 bucket under posters/. The frontend currently displays generated gradient artwork as a placeholder.

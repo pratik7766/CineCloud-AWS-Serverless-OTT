@@ -1,0 +1,1 @@
+window.CINECLOUD_CONFIG = { apiBaseUrl: "" }; // Set API Gateway invoke URL after deployment.
